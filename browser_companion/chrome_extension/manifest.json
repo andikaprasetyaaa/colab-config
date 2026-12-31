@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ColabGuardian Companion",
+  "version": "1.0.0",
+  "description": "Monitor Google Colab runtime health, receive instant desktop/webhook alerts on disconnect, RAM crash, GPU quota limit, or human verification, and copy 1-click auto-resume bootstrap snippets.",
+  "permissions": ["notifications", "storage"],
+  "host_permissions": ["https://colab.research.google.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://colab.research.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ColabGuardian Companion"
+  }
+}

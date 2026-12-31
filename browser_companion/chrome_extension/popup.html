@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ColabGuardian Companion</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; width: 290px; padding: 14px; background: #0f172a; color: #f8fafc; margin: 0; }
+    h3 { margin: 0 0 8px 0; font-size: 14px; }
+    .card { background: #1e293b; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.45; }
+    code { background: #0f172a; padding: 2px 4px; border-radius: 4px; color: #38bdf8; }
+    .tip { color: #cbd5e1; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h3>ColabGuardian Companion</h3>
+  <div class="card">
+    <div><strong>Status:</strong> <span id="status">Monitoring...</span></div>
+    <div style="color:#94a3b8;font-size:11px;margin-top:4px;" id="updated"></div>
+  </div>
+  <div class="card tip">
+    <strong>Prevent Chrome Tab Freeze:</strong><br/>
+    Go to <code>chrome://settings/performance</code> &rarr; Memory Saver &rarr;
+    <em>Always keep these sites active</em> &rarr; add <code>colab.research.google.com</code>.
+  </div>
+  <script>
+    chrome.storage.local.get(["cg_last_title", "cg_updated_at"], (data) => {
+      document.getElementById("status").textContent = data.cg_last_title || "Open a Google Colab tab";
+      document.getElementById("updated").textContent = data.cg_updated_at ? ("Updated: " + data.cg_updated_at) : "";
+    });
+  </script>
+</body>
+</html>

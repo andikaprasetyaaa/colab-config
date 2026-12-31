@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colab-guardian"
+version = "1.0.0"
+description = "Automated kernel selection, VRAM/RAM/Disk/Drive protection, seamless cross-runtime checkpoint resume, and community issue diagnostics for Google Colab."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Andika Prasetya"}
+]
+keywords = [
+    "google-colab",
+    "colab-config",
+    "machine-learning",
+    "pytorch",
+    "checkpointing",
+    "vram",
+    "oom-recovery",
+    "jupyter",
+    "kernel",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/andikaprasetyaaa/colab-config"
+Repository = "https://github.com/andikaprasetyaaa/colab-config"
+Issues = "https://github.com/andikaprasetyaaa/colab-config/issues"
+Documentation = "https://github.com/andikaprasetyaaa/colab-config/blob/main/docs/PRD.md"
+
+[project.optional-dependencies]
+monitoring = ["psutil>=5.9"]
+torch = ["torch>=2.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+colab-guardian = "colab_guardian.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["colab_guardian*"]
