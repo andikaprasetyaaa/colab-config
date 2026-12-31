@@ -12,10 +12,10 @@ dist/
 .mypy_cache/
 .ruff_cache/
 
-# Virtual environments
-.venv/
-venv/
-env/
+# Virtual environments (root-anchored so package subdirs like colab_guardian/env/ are tracked)
+/.venv/
+/venv/
+/env/
 
 # ColabGuardian runtime artifacts & local staging
 .cg_stage/
